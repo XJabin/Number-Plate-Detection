@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4 fade-in">
+    <!-- Left: Camera Feed -->
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">📹 Live Camera Feed</h5>
+            </div>
+            <div class="card-body">
+                <div class="video-container">
+                    <img id="video-feed" src="{{ url_for('video_feed') }}" class="img-fluid" alt="Live camera feed">
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">📤 Upload Image</h5>
+            </div>
+            <div class="card-body">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">🖼️</div>
+                    <p><strong>Click to upload</strong> or drag and drop</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Supports JPG, PNG, BMP</p>
+                </div>
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <button id="upload-btn" class="btn btn-outline-primary w-100 mt-3">
+                    📁 Choose Image File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Results & Controls -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">🎯 Detection Results</h5>
+            </div>
+            <div class="card-body">
+                <div id="detection-result" class="alert alert-info">
+                    <p class="mb-1">👋 Welcome!</p>
+                    <small class="text-muted">Start detection or upload an image</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">🎮 Controls</h5>
+            </div>
+            <div class="card-body d-grid gap-2">
+                <button id="start-detection" class="btn btn-primary">
+                    ▶️ Start Detection
+                </button>
+                <button id="stop-detection" class="btn btn-danger" disabled>
+                    ⏹️ Stop Detection
+                </button>
+                <button id="train-model" class="btn btn-secondary">
+                    🧠 Train Model
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">📋 Detection History</h5>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <ul id="history-list" class="history-list">
+                    <li style="color: var(--text-muted); text-align: center; padding: 1rem;">No detections yet</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
